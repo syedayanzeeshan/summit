@@ -1,0 +1,14 @@
+:root {
+  --bg-primary: #080D1A;
+  --bg-surface: #111827;
+  --bg-elevated: #1A2535;
+  --border-subtle: #1E2D45;
+  --border-active: #2D4A6E;
+  --accent-blue: #3B82F6;
+  --accent-amber: #F59E0B;
+  --accent-green: #10B981;
+  --accent-purple: #A855F7;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+}

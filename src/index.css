@@ -1,0 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap");
+@import "./styles/variables.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #080D1A;
+  --bg-surface: #111827;
+  --bg-elevated: #1A2535;
+  --border-subtle: #1E2D45;
+  --border-active: #2D4A6E;
+  --accent-blue: #3B82F6;
+  --accent-amber: #F59E0B;
+  --accent-green: #10B981;
+  --accent-purple: #A855F7;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-active);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-border {
+  border-color: var(--border-subtle);
+}
+
+.summit-card {
+  background: linear-gradient(180deg, rgba(26, 37, 53, 0.96), rgba(17, 24, 39, 0.96));
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.label {
+  font-family: "DM Sans", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  font-family: "Syne", sans-serif;
+  color: var(--text-primary);
+  margin-top: 1rem;
+}
+
+.markdown-body h1 {
+  font-size: 1.05rem;
+}
+
+.markdown-body h2 {
+  font-size: 0.95rem;
+}
+
+.markdown-body h3 {
+  font-size: 0.86rem;
+}
+
+.markdown-body p,
+.markdown-body li {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.markdown-body code {
+  color: var(--text-primary);
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid var(--border-subtle);
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+}
+
+.markdown-body pre {
+  white-space: pre-wrap;
+  background: rgba(8, 13, 26, 0.82);
+  border: 1px solid var(--border-subtle);
+  padding: 0.85rem;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  overflow: auto;
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "type": "commit",
+    "author": "Tony",
+    "message": "pushed commit to core/smtp_engine/smtp_server.py",
+    "timestamp": "2026-05-17T12:12:00Z",
+    "module": "SMTP Engine"
+  },
+  {
+    "id": 2,
+    "type": "pr",
+    "author": "Peter",
+    "message": "opened PR: add delivery report breakdown",
+    "timestamp": "2026-05-17T12:06:00Z",
+    "module": "Reporting"
+  },
+  {
+    "id": 3,
+    "type": "merge",
+    "author": "Tony",
+    "message": "merged branch: fix/dkim-fallback-alignment",
+    "timestamp": "2026-05-17T11:56:00Z",
+    "module": "Deliverability"
+  },
+  {
+    "id": 4,
+    "type": "ai",
+    "author": "Summit AI",
+    "message": "analyzed 3 new commits and updated Tony's profile",
+    "timestamp": "2026-05-17T11:42:00Z",
+    "module": "Contributor Profiles"
+  },
+  {
+    "id": 5,
+    "type": "incident",
+    "author": "Summit AI",
+    "message": "client issue traced: soft bounce spike root cause identified",
+    "timestamp": "2026-05-17T11:25:00Z",
+    "module": "Bounce Handler"
+  },
+  {
+    "id": 6,
+    "type": "commit",
+    "author": "Tony",
+    "message": "patched DMARC subdomain policy regression test",
+    "timestamp": "2026-05-17T10:58:00Z",
+    "module": "DNS Manager"
+  },
+  {
+    "id": 7,
+    "type": "review",
+    "author": "Tony",
+    "message": "left 10 comments on Peter's rate limiter PR",
+    "timestamp": "2026-05-17T10:34:00Z",
+    "module": "Rate Limiter"
+  },
+  {
+    "id": 8,
+    "type": "commit",
+    "author": "Peter",
+    "message": "added null handling to engagement click tracker",
+    "timestamp": "2026-05-17T09:50:00Z",
+    "module": "Reporting"
+  },
+  {
+    "id": 9,
+    "type": "ai",
+    "author": "Summit AI",
+    "message": "generated Week 3 onboarding gate questions",
+    "timestamp": "2026-05-17T09:31:00Z",
+    "module": "Onboarding"
+  },
+  {
+    "id": 10,
+    "type": "alert",
+    "author": "Summit AI",
+    "message": "detected Gmail reputation risk on two egress IPs",
+    "timestamp": "2026-05-17T08:44:00Z",
+    "module": "IP Pool Manager"
+  },
+  {
+    "id": 11,
+    "type": "commit",
+    "author": "Tony",
+    "message": "tightened queue spill recovery diagnostics",
+    "timestamp": "2026-05-16T21:10:00Z",
+    "module": "Queue Manager"
+  },
+  {
+    "id": 12,
+    "type": "pr",
+    "author": "Peter",
+    "message": "updated client account timezone validation",
+    "timestamp": "2026-05-16T19:05:00Z",
+    "module": "Client Accounts"
+  },
+  {
+    "id": 13,
+    "type": "ai",
+    "author": "Summit AI",
+    "message": "mapped module ownership for 10 subsystems",
+    "timestamp": "2026-05-16T17:40:00Z",
+    "module": "Repository Health"
+  },
+  {
+    "id": 14,
+    "type": "commit",
+    "author": "Tony",
+    "message": "added blacklist scan summary export",
+    "timestamp": "2026-05-16T15:26:00Z",
+    "module": "Deliverability"
+  },
+  {
+    "id": 15,
+    "type": "merge",
+    "author": "Tony",
+    "message": "merged hotfix: threshold monitor rolling window guard",
+    "timestamp": "2026-05-16T13:52:00Z",
+    "module": "Bounce Handler"
+  },
+  {
+    "id": 16,
+    "type": "commit",
+    "author": "Peter",
+    "message": "documented tier manager override behavior",
+    "timestamp": "2026-05-16T12:18:00Z",
+    "module": "Client Accounts"
+  },
+  {
+    "id": 17,
+    "type": "ai",
+    "author": "Summit AI",
+    "message": "ranked recent incidents by subsystem coupling",
+    "timestamp": "2026-05-16T10:33:00Z",
+    "module": "The Torch"
+  },
+  {
+    "id": 18,
+    "type": "alert",
+    "author": "Summit AI",
+    "message": "queue depth anomaly normalized after IP rotation",
+    "timestamp": "2026-05-16T09:12:00Z",
+    "module": "Queue Manager"
+  },
+  {
+    "id": 19,
+    "type": "commit",
+    "author": "Tony",
+    "message": "refined warmup schedule comments for new IPs",
+    "timestamp": "2026-05-15T22:37:00Z",
+    "module": "IP Pool Manager"
+  },
+  {
+    "id": 20,
+    "type": "pr",
+    "author": "Peter",
+    "message": "opened PR: account status badge in internal report",
+    "timestamp": "2026-05-15T20:15:00Z",
+    "module": "Reporting"
+  }
+]

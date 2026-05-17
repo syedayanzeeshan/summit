@@ -1,0 +1,36 @@
+[
+  {
+    "id": "tony",
+    "name": "Tony",
+    "role": "Founder, Core Infrastructure",
+    "years": 15,
+    "commits": 847,
+    "reputationScore": 94,
+    "primaryLanguage": "Python",
+    "expertiseTags": [
+      "SMTP Engine",
+      "IP Pool Management",
+      "Bounce Handling",
+      "Deliverability",
+      "DNS/DMARC"
+    ],
+    "avatarInitials": "T",
+    "primaryColor": "#3B82F6"
+  },
+  {
+    "id": "peter",
+    "name": "Peter",
+    "role": "Junior Engineer, Client Services",
+    "years": 1,
+    "commits": 43,
+    "reputationScore": 61,
+    "primaryLanguage": "Python",
+    "expertiseTags": [
+      "Client Accounts",
+      "Reporting",
+      "Rate Limiting"
+    ],
+    "avatarInitials": "P",
+    "primaryColor": "#10B981"
+  }
+]

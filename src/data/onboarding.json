@@ -1,0 +1,115 @@
+[
+  {
+    "weekNumber": 1,
+    "title": "SMTP Engine & Queue Fundamentals",
+    "focusArea": "Transport, queueing, retry behavior, and disk recovery",
+    "whyFirst": "Everything else is decoration. If you don't understand how we actually put bytes on the wire and manage the send queue, you'll make dangerous assumptions about retry behavior, connection pooling, and why we chunk MIME the way we do.",
+    "filesToStudy": [
+      "core/smtp_engine/smtp_server.py",
+      "core/smtp_engine/queue_manager.py",
+      "core/smtp_engine/retry_handler.py"
+    ],
+    "explanationQuestions": [
+      "Why does the connection cache use bind_ip:mx_host instead of just mx_host?",
+      "Why do enterprise clients get priority = max(1, priority - 2) instead of priority = 1?",
+      "What happens when the heap exceeds max_in_memory during a burst?"
+    ],
+    "handsOnTask": "Write a Python script that simulates queue spill behavior with max_in_memory=5, enqueues 10 messages, recovers from disk, and proves the heap plus disk interaction.",
+    "completed": false
+  },
+  {
+    "weekNumber": 2,
+    "title": "Bounce Handling & IP Pool Management",
+    "focusArea": "Bounce classification, rolling thresholds, reputation, and IP rotation",
+    "whyFirst": "Now that you know how sends work, you need to understand what happens when they fail. Bounce classification drives IP rotation. IP rotation drives deliverability.",
+    "filesToStudy": [
+      "core/bounce_handler/bounce_classifier.py",
+      "core/bounce_handler/threshold_monitor.py",
+      "core/ip_pool_manager/pool_manager.py",
+      "core/ip_pool_manager/warmup_schedule.py"
+    ],
+    "explanationQuestions": [
+      "Why do we use a rolling window for bounce rate instead of cumulative rate?",
+      "Why does assign_ip() sort by (-reputation_score, daily_sent)?",
+      "Why must reset_daily_counters() run at UTC midnight, not local time?"
+    ],
+    "handsOnTask": "Create a threshold monitor scenario with 5% threshold, record under-threshold and over-threshold samples, and prove it requires three consecutive breaches.",
+    "completed": false
+  },
+  {
+    "weekNumber": 3,
+    "title": "DKIM Signing & DMARC Enforcement",
+    "focusArea": "Authentication, fallback keys, alignment, and subdomain policy",
+    "whyFirst": "You understand sending and failure handling. Now you need authentication. DKIM and DMARC are why receivers trust us. Get this wrong and we're in spam folders regardless of IP reputation.",
+    "filesToStudy": [
+      "core/deliverability/dkim_signer.py",
+      "infrastructure/dns_manager/dmarc_enforcer.py",
+      "infrastructure/dns_manager/spf_manager.py"
+    ],
+    "explanationQuestions": [
+      "Why do we fall back to a shared DKIM key if the client key fails validation?",
+      "Why does the DMARC enforcer check from_domain != org_domain before applying subdomain policy?",
+      "In relaxed DKIM alignment, why check whether either domain ends with the other?"
+    ],
+    "handsOnTask": "Write a test that demonstrates the 2018 DMARC subdomain policy bug using p=reject and sp=none, then explain why the fix matters for security.",
+    "completed": false
+  },
+  {
+    "weekNumber": 4,
+    "title": "Client Accounts & Sending Limits",
+    "focusArea": "Account lifecycle, API keys, tiers, quotas, rate limits, and timezones",
+    "whyFirst": "You understand the delivery stack. Now you need the business layer. Client tiers, quotas, and rate limits determine who can send what.",
+    "filesToStudy": [
+      "client/account_manager/account_service.py",
+      "client/sending_limits/daily_quota.py",
+      "client/sending_limits/rate_limiter.py",
+      "client/account_manager/tier_manager.py"
+    ],
+    "explanationQuestions": [
+      "Why is account timezone stored per-account instead of using system timezone?",
+      "Why does the API key format always start with ems_?",
+      "What happens when a client hits daily quota at 11:59 PM in their local timezone?"
+    ],
+    "handsOnTask": "Create two clients in UTC and Europe/Paris, simulate sends across midnight, and show how timezone-aware quota tracking avoids the 2020 bug.",
+    "completed": false
+  },
+  {
+    "weekNumber": 5,
+    "title": "REST API & Webhooks",
+    "focusArea": "External contracts, auth middleware, routing, webhook signatures, and retry policy",
+    "whyFirst": "You understand the core platform and client layer. Now you learn how external systems interact with us. The API is the contract.",
+    "filesToStudy": [
+      "api/rest_api/auth_middleware.py",
+      "api/rest_api/routes.py",
+      "api/webhooks/webhook_dispatcher.py",
+      "api/webhooks/event_processor.py"
+    ],
+    "explanationQuestions": [
+      "Why does the router check context.get('authenticated') instead of context['authenticated']?",
+      "What was the webhook dispatcher bug in 2021?",
+      "Why is the API version prefix /v1 frozen since 2017?"
+    ],
+    "handsOnTask": "Implement a webhook delivery test with a 200 empty-body response and a 500 response, then explain the retry behavior.",
+    "completed": false
+  },
+  {
+    "weekNumber": 6,
+    "title": "Infrastructure & Monitoring",
+    "focusArea": "Health checks, alerting, load balancing, provisioning, and incident review",
+    "whyFirst": "You understand the entire application stack. Now you learn how we keep it running. This is operational knowledge.",
+    "filesToStudy": [
+      "infrastructure/server_config/load_balancer.py",
+      "infrastructure/monitoring/health_checker.py",
+      "infrastructure/monitoring/alert_manager.py",
+      "infrastructure/server_config/server_provisioner.py",
+      "ISSUE_*.md"
+    ],
+    "explanationQuestions": [
+      "What was the load balancer bug in 2022?",
+      "Why do we have both degraded and down states in the health checker?",
+      "Walk through the investigation checklist for a soft bounce spike."
+    ],
+    "handsOnTask": "Pick one production incident, write a post-mortem with timeline, root cause, monitoring gaps, prevention, and alerting changes.",
+    "completed": false
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "midnight-rollover",
+    "title": "The Midnight Rollover",
+    "scenario": "An Australian enterprise client in Australia/Sydney reports daily quota is not resetting properly. The pool cron runs at midnight and IP pool counters reset, but the client's quota does not.",
+    "question": "What's the actual bug, and why does the AGENTS.md comment about broken AU sends exist if we're already using UTC midnight?",
+    "difficulty": 3,
+    "correctAnswerSummary": "There are two daily counter systems. IP pool counters must use UTC midnight, while client quota logic was incorrectly using account timezone for enforcement instead of display.",
+    "tonyAnswer": "The bug is in client/sending_limits/daily_quota.py, not PoolManager. IP pool counters reset at UTC midnight correctly, but client quota counters used account_service.py line 33 for reset logic. Account timezone is for display and reporting, not enforcement. Both systems must reset on UTC boundaries or shared infrastructure becomes impossible to reason about.",
+    "wrongAnswerExample": "The cron job is running in the wrong timezone or the client account timezone is set incorrectly.",
+    "unlocked": true,
+    "completed": false
+  },
+  {
+    "id": "dkim-fallback-trap",
+    "title": "The DKIM Fallback Trap",
+    "scenario": "Yahoo rejects mail with DKIM verification failed. Logs show DKIM client key failed, using shared. The client key and shared key both appear valid.",
+    "question": "Why is fallback to the shared key making things worse, and what one-line validation check causes this?",
+    "difficulty": 4,
+    "correctAnswerSummary": "The key validation only checks for PRIVATE KEY bytes. Fallback signs with a platform domain, creating DKIM misalignment that can be worse than no signature.",
+    "tonyAnswer": "The validation at dkim_signer.py line 87-88 only checks if b'PRIVATE KEY' is present. When it falls back, the shared key signs as mail.{client_id}.ems-platform.com, not the client's From domain. Yahoo sees a misaligned DKIM signature and rejects. Without fallback, mail might pass on SPF; misaligned DKIM is the failure.",
+    "wrongAnswerExample": "The shared key is expired or Yahoo needs new DNS records.",
+    "unlocked": false,
+    "completed": false
+  },
+  {
+    "id": "queue-priority-paradox",
+    "title": "The Queue Priority Paradox",
+    "scenario": "A platinum client's urgent campaign is stuck behind standard bulk send. Queue depth is 75,000, max_in_memory is 50,000, and the platinum messages are in spill files.",
+    "question": "Why are platinum messages in spill files, and what ordering assumption breaks during recovery?",
+    "difficulty": 4,
+    "correctAnswerSummary": "Spill pops the highest priority heap item before pushing the new item. Recovery reads spill files by timestamp, losing the priority ordering assumption.",
+    "tonyAnswer": "When the heap is full, enqueue calls _spill_one before pushing the new item. _spill_one pops from the heap, which means it spills the best item. Platinum messages can be the first items spilled. Recovery reads spill files by filename timestamp, then pushes into the heap with default priority when sort_key is missing, so the original urgency can be distorted.",
+    "wrongAnswerExample": "The priority boost is not being applied.",
+    "unlocked": false,
+    "completed": false
+  },
+  {
+    "id": "connection-cache-leak",
+    "title": "The Connection Cache Leak",
+    "scenario": "Production hits file descriptor limits. There are 847 cached connections despite 47 IPs and _max_idle_per_ip of 4.",
+    "question": "What design assumption is violated, and why does the cap fail?",
+    "difficulty": 5,
+    "correctAnswerSummary": "The cache key includes MX host. Large providers have many MX hosts, so a total cache cap based on IP count does not control per-IP cardinality.",
+    "tonyAnswer": "The key is bind_ip:mx_host. The cap assumes a small number of MX hosts per IP, but Gmail can present dozens. With 47 IPs and dozens of MX hosts, the possible key space explodes. The cap checks total cache size, not per-IP entries, so it is cheap but wrong. The fix is per-IP counters maintained in O(1).",
+    "wrongAnswerExample": "Increase _max_idle_per_ip or close connections more aggressively.",
+    "unlocked": false,
+    "completed": false
+  },
+  {
+    "id": "cascade-failure",
+    "title": "The Cascade Failure",
+    "scenario": "Greylisting from one ISP causes one IP after another to breach threshold. Fifteen IPs enter cooldown and queue depth climbs to 180k.",
+    "question": "Explain the cascade, the three interacting subsystems, and why increasing the threshold is wrong.",
+    "difficulty": 5,
+    "correctAnswerSummary": "ThresholdMonitor, PoolManager, and QueueManager/RetryHandler interact. Greylisting is a category problem, not a threshold problem.",
+    "tonyAnswer": "Greylisting creates 4.x.x soft bounces that are normal first-contact delays. ThresholdMonitor counts them, PoolManager removes breached IPs, and QueueManager/RetryHandler requeues retries. Each rotation increases load on remaining IPs, accelerating their breach. The fix is to classify GREYLIST separately, exclude it from reputation threshold calculations, and retry it on a shorter deliberate delay.",
+    "wrongAnswerExample": "Increase the bounce threshold to 15% or stop rotating on soft bounces.",
+    "unlocked": false,
+    "completed": false
+  }
+]
